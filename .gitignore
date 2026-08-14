@@ -1,0 +1,8 @@
+trackpadflip
+TrackpadFlip.app/
+TrackpadFlip.iconset/
+AppIcon.icns
+icon.svg.png
+*.dSYM/
+.DS_Store
+TrackpadFlip-*.zip

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TrackpadFlip icon">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdfdfe"/>
+      <stop offset="1" stop-color="#ccd2da"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#333a48"/>
+      <stop offset="1" stop-color="#151821"/>
+    </linearGradient>
+    <linearGradient id="arrowTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3aa0ff"/>
+      <stop offset="1" stop-color="#6fdcff"/>
+    </linearGradient>
+    <linearGradient id="arrowBottom" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#3aa0ff"/>
+      <stop offset="1" stop-color="#6fdcff"/>
+    </linearGradient>
+    <filter id="lift" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
+
+  <!-- 180° rotation: two arcs head-to-tail on a circle of r=148 about (256,256).
+       Each arrowhead is built on the arc's tangent at its end angle, so the head
+       continues the curve instead of sitting on it. -->
+  <g stroke-linecap="butt" fill="none" stroke-width="21">
+    <!-- tail θ=170° → θ=8°, two degrees past the head's base so the overlap is
+         hidden under the triangle and leaves no antialiased seam -->
+    <path d="M110.248 230.300 A 148 148 0 0 1 402.560 235.400" stroke="url(#arrowTop)"/>
+    <!-- tail θ=350° → θ=192° -->
+    <path d="M401.752 281.700 A 148 148 0 0 1 109.440 276.600" stroke="url(#arrowBottom)"/>
+  </g>
+  <g stroke="none" fill="#6fdcff">
+    <!-- Heads sit on the tangent at the arc's exact end angle, so the stroke's
+         butt cap and the head's base are the same edge — no step, no notch. -->
+    <path d="M408.698 269.692 L380.086 234.120 L423.418 226.480 Z"/>
+    <path d="M103.302 242.308 L131.914 277.880 L88.582 285.520 Z"/>
+  </g>
+
+  <!-- the trackpad itself -->
+  <g filter="url(#lift)">
+    <rect x="161" y="186" width="190" height="140" rx="24" fill="url(#plate)"/>
+    <rect x="161" y="186" width="190" height="140" rx="24" fill="none" stroke="#8f97a4" stroke-width="4"/>
+    <!-- faint seam at the click edge, enough to read as hardware -->
+    <path d="M161 296h190" stroke="#c3c9d2" stroke-width="3"/>
+  </g>
+</svg>
